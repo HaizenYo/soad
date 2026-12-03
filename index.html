@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The story of System of a Down: a band shaped by Armenian heritage, fierce creativity, and a fearless sound.">
+  <title>System of a Down | The Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #11100f;
+      --paper: #f1eadb;
+      --red: #be2b24;
+      --orange: #ed9b45;
+      --cream: #fffaf0;
+      --line: rgba(17, 16, 15, 0.14);
+      --surface: #fffaf0;
+      --soft-ink: rgba(17, 16, 15, 0.68);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body[data-theme="night"] {
+      --ink: #f5efe4;
+      --paper: #171513;
+      --cream: #211e1a;
+      --line: rgba(255, 250, 240, 0.16);
+      --surface: #25211d;
+      --soft-ink: rgba(255, 250, 240, 0.72);
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "DM Sans", sans-serif;
+      transition: color 250ms ease, background 250ms ease;
+    }
+
+    img { display: block; width: 100%; }
+    a { color: inherit; }
+    button { font: inherit; }
+
+    .reading-progress {
+      position: fixed;
+      z-index: 40;
+      inset: 0 auto auto 0;
+      width: 0;
+      height: 4px;
+      background: var(--orange);
+    }
+
+    .nav {
+      position: fixed;
+      z-index: 20;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1120px, calc(100% - 36px));
+      height: 64px;
+      padding: 0 16px 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(241, 234, 219, 0.88);
+      border: 1px solid rgba(17, 16, 15, 0.12);
+      border-radius: 999px;
+      backdrop-filter: blur(14px);
+      transition: background 250ms ease, border-color 250ms ease;
+    }
+
+    body[data-theme="night"] .nav {
+      background: rgba(32, 29, 26, 0.9);
+      border-color: rgba(255, 250, 240, 0.14);
+    }
+
+    .nav-brand {
+      font-family: "Anton", sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .nav-cta {
+      padding: 13px 18px;
+      color: white;
+      background: var(--ink);
+      border-radius: 999px;
+    }
+
+    body[data-theme="night"] .nav-cta { color: #171513; }
+
+    .nav-tools { display: flex; align-items: center; gap: 8px; }
+    .icon-button {
+      min-width: 42px;
+      min-height: 42px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--ink);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .menu-toggle { display: none; }
+
+    .hero {
+      min-height: 760px;
+      height: 100vh;
+      max-height: 940px;
+      position: relative;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      background: #17120f;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(15, 13, 11, 0.88) 0%, rgba(15, 13, 11, 0.35) 58%, rgba(15, 13, 11, 0.12) 100%);
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% 42%;
+      filter: saturate(0.82) contrast(1.08);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+      padding-bottom: 82px;
+      color: var(--cream);
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 44px;
+      height: 2px;
+      background: var(--orange);
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: "Anton", sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 980px;
+      font-size: clamp(4.5rem, 10vw, 9.2rem);
+      line-height: 0.82;
+      letter-spacing: -0.035em;
+    }
+
+    .hero-subtitle {
+      max-width: 620px;
+      margin: 28px 0 0;
+      font-family: "Libre Baskerville", serif;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      line-height: 1.65;
+    }
+
+    .section {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 120px 0;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .section-kicker {
+      color: var(--red);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .story-grid h2 {
+      margin-top: 14px;
+      font-size: clamp(3.2rem, 7vw, 6.5rem);
+      line-height: 0.92;
+    }
+
+    .story-copy {
+      padding-top: 10px;
+      columns: 2;
+      column-gap: 36px;
+    }
+
+    .story-copy p {
+      margin: 0 0 20px;
+      font-family: "Libre Baskerville", serif;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .story-copy p:first-child::first-letter {
+      float: left;
+      margin: 8px 8px 0 0;
+      color: var(--red);
+      font-family: "Anton", sans-serif;
+      font-size: 4.8rem;
+      line-height: 0.65;
+    }
+
+    .timeline-section {
+      color: var(--cream);
+      background: var(--ink);
+    }
+
+    .timeline-section .section { padding-bottom: 100px; }
+    .timeline-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 52px;
+    }
+
+    .timeline-head h2 { font-size: clamp(3.5rem, 8vw, 7rem); line-height: 0.9; }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(255, 250, 240, 0.25);
+    }
+
+    .milestone {
+      position: relative;
+      min-height: 250px;
+      padding: 42px 28px 20px 0;
+      border-right: 1px solid rgba(255, 250, 240, 0.12);
+    }
+
+    .milestone:last-child { border-right: 0; }
+    .milestone::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: 0;
+      width: 9px;
+      height: 9px;
+      background: var(--orange);
+      border-radius: 50%;
+    }
+
+    .year {
+      display: block;
+      margin-bottom: 16px;
+      color: var(--orange);
+      font-family: "Anton", sans-serif;
+      font-size: 2.2rem;
+    }
+
+    .milestone h3 {
+      margin-bottom: 12px;
+      font-size: 1.55rem;
+      letter-spacing: 0.02em;
+    }
+
+    .milestone p {
+      max-width: 220px;
+      margin: 0;
+      color: rgba(255, 250, 240, 0.68);
+      line-height: 1.65;
+    }
+
+    .albums-section { background: var(--paper); }
+    .albums-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+
+    .albums-intro h2, .quiz-heading h2 {
+      margin-top: 12px;
+      font-size: clamp(3.2rem, 7vw, 6.5rem);
+      line-height: 0.9;
+    }
+
+    .albums-intro p {
+      max-width: 370px;
+      margin: 0 0 6px;
+      color: var(--soft-ink);
+      line-height: 1.7;
+    }
+
+    .album-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 22px;
+    }
+
+    .filter-chip {
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: transparent;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .listen-album {
+      padding: 7px 10px;
+      border: 1px solid var(--red);
+      border-radius: 999px;
+      color: white;
+      background: var(--red);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-chip[aria-pressed="true"] {
+      color: var(--cream);
+      background: var(--ink);
+    }
+
+    body[data-theme="night"] .filter-chip[aria-pressed="true"] { color: #171513; }
+
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .album-card {
+      min-width: 0;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      animation: card-in 350ms ease both;
+    }
+
+    @keyframes card-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .album-art {
+      position: relative;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: white;
+      background: var(--album-color);
+      isolation: isolate;
+    }
+
+    .album-art::before, .album-art::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 140%;
+      height: 36%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      transform: rotate(-35deg);
+    }
+
+    .album-art::after {
+      width: 90%;
+      height: 90%;
+      border-radius: 50%;
+      transform: rotate(0);
+    }
+
+    .album-art span {
+      max-width: 90%;
+      text-align: center;
+      font-family: "Anton", sans-serif;
+      font-size: clamp(1.2rem, 2.5vw, 2.2rem);
+      line-height: 0.95;
+      text-transform: uppercase;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .album-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      color: var(--soft-ink);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .album-title {
+      margin: 6px 0 12px;
+      font-family: "Anton", sans-serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .album-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .album-bottom small { color: var(--soft-ink); }
+    .album-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 6px; }
+    .save-album {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: transparent;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .save-album[aria-pressed="true"] {
+      color: white;
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 32px;
+      border: 1px dashed var(--line);
+      color: var(--soft-ink);
+      text-align: center;
+    }
+
+    .gallery-section { background: var(--cream); }
+    .gallery-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 38px;
+    }
+
+    .gallery-head h2 { font-size: clamp(3.5rem, 8vw, 7rem); line-height: 0.9; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      grid-template-rows: 280px 280px;
+      gap: 16px;
+    }
+
+    .gallery figure {
+      position: relative;
+      margin: 0;
+      overflow: hidden;
+      background: #ccc;
+    }
+
+    .gallery figure:first-child {
+      grid-row: 1 / 3;
+    }
+
+    .gallery img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform 700ms cubic-bezier(.2,.7,.2,1);
+    }
+
+    .photo-button {
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+    }
+
+    .gallery figure:hover img, .photo-button:focus-visible img { transform: scale(1.035); }
+
+    .gallery figcaption {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      padding: 8px 10px;
+      color: white;
+      background: rgba(17, 16, 15, 0.72);
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(8px);
+    }
+
+    .gallery figcaption a { text-decoration-thickness: 1px; }
+
+    .members {
+      background: var(--red);
+      color: var(--cream);
+    }
+
+    .members .section { padding-top: 100px; }
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 42px;
+    }
+
+    .member-card {
+      min-height: 220px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      border: 1px solid rgba(255, 250, 240, 0.32);
+      transition: transform 250ms ease, background 250ms ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-8px);
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    .member-card span {
+      margin-bottom: 8px;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .member-card h3 { font-size: 2.4rem; line-height: 0.95; }
+
+    .quiz-section { color: var(--cream); background: #28231f; }
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .quiz-heading h2 { font-size: clamp(3.2rem, 7vw, 6rem); }
+    .quiz-heading p {
+      max-width: 340px;
+      color: rgba(255, 250, 240, 0.7);
+      line-height: 1.7;
+    }
+
+    .quiz-panel {
+      min-height: 350px;
+      padding: 30px;
+      border: 1px solid rgba(255, 250, 240, 0.22);
+      background: rgba(255, 250, 240, 0.04);
+    }
+
+    .quiz-progress {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 26px;
+      color: var(--orange);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .quiz-question {
+      margin: 0 0 18px;
+      font-family: "Libre Baskerville", serif;
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      line-height: 1.5;
+    }
+
+    .quiz-answers { display: grid; gap: 9px; }
+    .quiz-answer {
+      padding: 13px 16px;
+      border: 1px solid rgba(255, 250, 240, 0.2);
+      color: var(--cream);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .quiz-answer:hover, .quiz-answer:focus-visible {
+      border-color: var(--orange);
+      background: rgba(237, 155, 69, 0.12);
+    }
+
+    .quiz-answer:disabled { cursor: default; opacity: 0.72; }
+    .quiz-feedback { min-height: 28px; margin: 14px 0 0; color: var(--orange); }
+
+    .quiz-next {
+      margin-top: 12px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--orange);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quiz-next[hidden] { display: none; }
+
+    dialog {
+      width: min(940px, calc(100% - 28px));
+      max-width: none;
+      padding: 12px;
+      border: 1px solid rgba(255, 250, 240, 0.2);
+      color: white;
+      background: #11100f;
+    }
+
+    dialog::backdrop { background: rgba(0, 0, 0, 0.86); }
+    .lightbox-image { max-height: 76vh; object-fit: contain; }
+    .lightbox-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 4px 2px;
+      font-size: 0.85rem;
+    }
+
+    .lightbox-caption a { color: var(--orange); }
+    .lightbox-close { color: white; }
+
+    .music-dialog {
+      width: min(520px, calc(100% - 28px));
+      padding: 24px;
+      border-radius: 12px;
+    }
+
+    .music-dialog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    .music-dialog-head h2 {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .music-dialog p {
+      color: rgba(255, 250, 240, 0.72);
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .spotify-player {
+      display: block;
+      width: 100%;
+      height: 352px;
+      border: 0;
+      border-radius: 12px;
+      background: #282828;
+    }
+
+    .spotify-fallback { color: var(--orange); }
+
+    footer {
+      padding: 34px 18px;
+      color: rgba(255, 250, 240, 0.64);
+      background: var(--ink);
+      text-align: center;
+      font-size: 0.75rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 700ms ease, transform 700ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 800px) {
+      .nav { height: 58px; }
+      .nav-links {
+        position: absolute;
+        top: 66px;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 18px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+      }
+
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 14px 8px; }
+      .nav-links .nav-cta { margin: 4px 0; text-align: center; }
+      .menu-toggle { display: inline-grid; }
+      .hero { min-height: 650px; }
+      .hero-content { padding-bottom: 48px; }
+      h1 { font-size: clamp(4rem, 18vw, 7rem); }
+      .story-grid { grid-template-columns: 1fr; gap: 34px; }
+      .story-copy { columns: 1; }
+      .timeline { grid-template-columns: 1fr 1fr; }
+      .milestone { border-bottom: 1px solid rgba(255, 250, 240, 0.12); }
+      .gallery { grid-template-columns: 1fr; grid-template-rows: 380px 250px 250px; }
+      .gallery figure:first-child { grid-row: auto; }
+      .member-grid { grid-template-columns: 1fr 1fr; }
+      .album-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .quiz-layout { grid-template-columns: 1fr; gap: 28px; }
+    }
+
+    @media (max-width: 500px) {
+      .section { padding: 80px 0; }
+      .timeline { grid-template-columns: 1fr; }
+      .gallery { grid-template-rows: 320px 220px 220px; }
+      .member-grid { grid-template-columns: 1fr; }
+      .gallery-head, .timeline-head { align-items: start; }
+      .albums-intro { display: block; }
+      .albums-intro p { margin-top: 18px; }
+      .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .album-card { padding: 8px; }
+      .album-title { font-size: 1.15rem; }
+      .quiz-panel { padding: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; }
+      .gallery img { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <nav class="nav" aria-label="Main navigation">
+    <a class="nav-brand" href="#top">SOAD / STORY</a>
+    <div class="nav-links" id="nav-links">
+      <a href="#story">Story</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#albums">Albums</a>
+      <a href="#gallery">Gallery</a>
+      <a class="nav-cta" href="#members">The Band</a>
+    </div>
+    <div class="nav-tools">
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to night theme" title="Toggle theme">☾</button>
+      <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">☰</button>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <img class="hero-photo" src="https://upload.wikimedia.org/wikipedia/commons/5/57/System_of_a_Down%2C_Download_Festival_2005_%282%29.JPG" alt="System of a Down performing at Download Festival in 2005">
+    <div class="hero-content">
+      <div class="eyebrow">California, 1994 - Present</div>
+      <h1>Noise with a<br>memory</h1>
+      <p class="hero-subtitle">Four musicians turned Armenian-American identity, political urgency, and fearless experimentation into one of rock's most unmistakable voices.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section story-grid reveal" id="story">
+      <div>
+        <span class="section-kicker">Origins</span>
+        <h2>Two<br>voices.<br>One fire.</h2>
+      </div>
+      <div class="story-copy">
+        <p>System of a Down began in Los Angeles, where childhood friends and musicians Serj Tankian and Daron Malakian built a sound that refused to sit still.</p>
+        <p>Joined by Shavo Odadjian and John Dolmayan, the band found a rare balance: metal force, punk speed, folk melody, opera-like drama, and an almost surreal sense of humor.</p>
+        <p>Their heritage became part of the story. Raised within the Armenian diaspora, the members carried family memory and social history into music about war, injustice, identity, and power.</p>
+        <p>The result was neither simply heavy nor simply political. It was human - volatile, melodic, absurd, angry, and deeply conscious of the world beyond the stage.</p>
+      </div>
+    </section>
+
+    <section class="timeline-section" id="timeline">
+      <div class="section">
+        <div class="timeline-head reveal">
+          <div>
+            <span class="section-kicker" style="color: var(--orange)">Key chapters</span>
+            <h2>The story<br>in motion</h2>
+          </div>
+        </div>
+        <div class="timeline reveal">
+          <article class="milestone">
+            <span class="year">1998</span>
+            <h3>The debut</h3>
+            <p>Their self-titled album introduced a wild mix of heaviness, melody, and protest.</p>
+          </article>
+          <article class="milestone">
+            <span class="year">2001</span>
+            <h3>Toxicity</h3>
+            <p>The album broke through to a global audience and became a defining record of its era.</p>
+          </article>
+          <article class="milestone">
+            <span class="year">2005</span>
+            <h3>Two albums</h3>
+            <p>Mezmerize and Hypnotize arrived as complementary halves of an ambitious double release.</p>
+          </article>
+          <article class="milestone">
+            <span class="year">NOW</span>
+            <h3>The legacy</h3>
+            <p>Occasional releases and reunion performances keep a singular catalog alive for new listeners.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="albums-section" id="albums">
+      <div class="section">
+        <div class="albums-intro reveal">
+          <div>
+            <span class="section-kicker">Five studio albums</span>
+            <h2>Pick a record</h2>
+          </div>
+          <p>Explore the studio catalog by era, then save the records you want to revisit. Your saved picks stay on this device.</p>
+        </div>
+        <div class="album-filters reveal" role="group" aria-label="Filter albums">
+          <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">All records</button>
+          <button class="filter-chip" type="button" data-filter="early" aria-pressed="false">Early years</button>
+          <button class="filter-chip" type="button" data-filter="double" aria-pressed="false">2000s run</button>
+          <button class="filter-chip" type="button" data-filter="saved" aria-pressed="false">Saved <span id="saved-count">0</span></button>
+        </div>
+        <div class="album-grid reveal" id="album-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+      <div class="section">
+        <div class="gallery-head reveal">
+          <div>
+            <span class="section-kicker">On stage</span>
+            <h2>Live<br>voltage</h2>
+          </div>
+        </div>
+        <div class="gallery reveal">
+          <figure>
+            <button class="photo-button" type="button" aria-label="Enlarge System of a Down performing live in 2013">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/SoaD-2013-1.jpg" alt="System of a Down performing live in 2013">
+            </button>
+            <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:SoaD-2013-1.jpg" target="_blank" rel="noopener">madSec / CC BY 2.0</a></figcaption>
+          </figure>
+          <figure>
+            <button class="photo-button" type="button" aria-label="Enlarge Daron Malakian performing">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Daron_Malakian_-_System_of_a_Down.jpg" alt="Daron Malakian performing with System of a Down">
+            </button>
+            <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Daron_Malakian_-_System_of_a_Down.jpg" target="_blank" rel="noopener">Joey O'Rourke / CC BY-SA 2.0</a></figcaption>
+          </figure>
+          <figure>
+            <button class="photo-button" type="button" aria-label="Enlarge Serj Tankian and Shavo Odadjian at Rock en Seine">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Rock_en_Seine_soad_4.JPG" alt="Serj Tankian and Shavo Odadjian at Rock en Seine">
+            </button>
+            <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Rock_en_Seine_soad_4.JPG" target="_blank" rel="noopener">Chatsam / CC BY-SA 3.0</a></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="quiz-section" id="quiz">
+      <div class="section quiz-layout">
+        <div class="quiz-heading reveal">
+          <span class="section-kicker" style="color: var(--orange)">Play along</span>
+          <h2>How well do you know them?</h2>
+          <p>Three quick questions about the band's story. Pick an answer to see how you did.</p>
+        </div>
+        <div class="quiz-panel reveal" id="quiz-panel" aria-live="polite">
+          <div class="quiz-progress"><span id="quiz-step">Question 1 of 3</span><span id="quiz-score">Score: 0</span></div>
+          <p class="quiz-question" id="quiz-question"></p>
+          <div class="quiz-answers" id="quiz-answers"></div>
+          <p class="quiz-feedback" id="quiz-feedback" role="status"></p>
+          <button class="quiz-next" id="quiz-next" type="button" hidden>Next question</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="members" id="members">
+      <div class="section">
+        <div class="reveal">
+          <span class="section-kicker" style="color: var(--ink)">The four</span>
+          <h2 style="font-size: clamp(3.5rem, 8vw, 7rem); line-height: 0.9">A band<br>of contrasts</h2>
+        </div>
+        <div class="member-grid reveal">
+          <article class="member-card">
+            <span>Lead vocals / keys</span>
+            <h3>Serj<br>Tankian</h3>
+          </article>
+          <article class="member-card">
+            <span>Guitar / vocals</span>
+            <h3>Daron<br>Malakian</h3>
+          </article>
+          <article class="member-card">
+            <span>Bass</span>
+            <h3>Shavo<br>Odadjian</h3>
+          </article>
+          <article class="member-card">
+            <span>Drums</span>
+            <h3>John<br>Dolmayan</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Fan-made editorial tribute. Photography remains the property of its respective credited creators.
+  </footer>
+
+  <dialog id="lightbox" aria-label="Enlarged band photograph">
+    <img class="lightbox-image" alt="">
+    <div class="lightbox-caption">
+      <span id="lightbox-credit"></span>
+      <button class="icon-button lightbox-close" type="button" aria-label="Close enlarged photo">✕</button>
+    </div>
+  </dialog>
+
+  <dialog class="music-dialog" id="spotify-player-dialog" aria-labelledby="music-player-title">
+    <div class="music-dialog-head">
+      <div>
+        <span class="section-kicker" style="color: var(--orange)">Official Spotify player</span>
+        <h2 id="music-player-title">Toxicity</h2>
+      </div>
+      <button class="icon-button lightbox-close" id="close-spotify-player" type="button" aria-label="Close Spotify player">✕</button>
+    </div>
+    <iframe class="spotify-player" title="Listen to Toxicity on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    <p>Playback availability depends on Spotify and your region. If it does not start automatically, press play in the player. <a class="spotify-fallback" id="spotify-fallback" href="https://open.spotify.com/album/6jWde94ln40epKIQCd8XUh" target="_blank" rel="noopener">Open Toxicity on Spotify</a></p>
+  </dialog>
+
+  <script>
+    const albums = [
+      { title: "System of a Down", year: 1998, category: "early", color: "#7d372a", tracks: 13, note: "The explosive introduction", spotifyId: "3sSfjX4fhZonjyZ10x0l0f" },
+      { title: "Toxicity", year: 2001, category: "early", color: "#ad7a28", tracks: 14, note: "A landmark breakthrough", spotifyId: "6jWde94ln40epKIQCd8XUh" },
+      { title: "Steal This Album!", year: 2002, category: "early", color: "#657452", tracks: 16, note: "Restless and unpredictable", spotifyId: "6lA1sGw7eCv27bcpd5E0wT" },
+      { title: "Mezmerize", year: 2005, category: "double", color: "#ae4030", tracks: 11, note: "The first half of a pair", spotifyId: "0cn6MHyx4YuZauaB7Pb66o" },
+      { title: "Hypnotize", year: 2005, category: "double", color: "#493c63", tracks: 12, note: "The second half of a pair", spotifyId: "3QxX3NbWyLlLG6lP1xveL3" }
+    ];
+
+    const albumGrid = document.getElementById("album-grid");
+    const savedCount = document.getElementById("saved-count");
+    const savedAlbums = new Set(JSON.parse(localStorage.getItem("soad-saved-albums") || "[]"));
+    let activeFilter = "all";
+
+    function renderAlbums() {
+      const visibleAlbums = albums.filter((album) => {
+        if (activeFilter === "saved") return savedAlbums.has(album.title);
+        return activeFilter === "all" || album.category === activeFilter;
+      });
+
+      savedCount.textContent = String(savedAlbums.size);
+      if (visibleAlbums.length === 0) {
+        albumGrid.innerHTML = '<p class="empty-state">No saved albums yet. Tap “Save” on a record to add it here.</p>';
+        return;
+      }
+
+      albumGrid.innerHTML = visibleAlbums.map((album) => {
+        const isSaved = savedAlbums.has(album.title);
+        return `
+          <article class="album-card">
+            <div class="album-art" style="--album-color: ${album.color}" aria-label="Original color illustration for ${album.title}">
+              <span>${album.title}</span>
+            </div>
+            <div class="album-meta"><span>${album.year}</span><span>Studio</span></div>
+            <h3 class="album-title">${album.title}</h3>
+            <div class="album-bottom">
+              <small>${album.tracks} tracks · ${album.note}</small>
+              <div class="album-actions">
+                <button class="listen-album" type="button" data-album="${album.title}" aria-label="Play ${album.title} album">▶ Play</button>
+                <button class="save-album" type="button" data-album="${album.title}" aria-pressed="${isSaved}">${isSaved ? "Saved ✓" : "Save +"}</button>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    document.querySelectorAll(".filter-chip").forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        document.querySelectorAll(".filter-chip").forEach((chip) => {
+          chip.setAttribute("aria-pressed", String(chip === button));
+        });
+        renderAlbums();
+      });
+    });
+
+    albumGrid.addEventListener("click", (event) => {
+      const listenButton = event.target.closest(".listen-album");
+      if (listenButton) {
+        const album = albums.find((item) => item.title === listenButton.dataset.album);
+        if (!album) return;
+
+        const player = document.getElementById("spotify-player-dialog");
+        const spotifyUrl = `https://open.spotify.com/album/${album.spotifyId}`;
+        player.querySelector("#music-player-title").textContent = album.title;
+        player.querySelector(".spotify-player").title = `Listen to ${album.title} on Spotify`;
+        player.querySelector("#spotify-fallback").href = spotifyUrl;
+        player.querySelector("#spotify-fallback").textContent = `Open ${album.title} on Spotify`;
+        player.querySelector(".spotify-player").src = `https://open.spotify.com/embed/album/${album.spotifyId}?utm_source=generator&autoplay=1`;
+        player.showModal();
+        return;
+      }
+
+      const button = event.target.closest(".save-album");
+      if (!button) return;
+
+      const title = button.dataset.album;
+      if (savedAlbums.has(title)) savedAlbums.delete(title);
+      else savedAlbums.add(title);
+      localStorage.setItem("soad-saved-albums", JSON.stringify(Array.from(savedAlbums)));
+      renderAlbums();
+    });
+
+    const spotifyPlayerDialog = document.getElementById("spotify-player-dialog");
+    spotifyPlayerDialog.querySelector("#close-spotify-player").addEventListener("click", () => spotifyPlayerDialog.close());
+    spotifyPlayerDialog.addEventListener("close", () => {
+      spotifyPlayerDialog.querySelector(".spotify-player").src = "about:blank";
+    });
+
+    renderAlbums();
+
+    const themeToggle = document.getElementById("theme-toggle");
+    const savedTheme = localStorage.getItem("soad-theme") || "day";
+    document.body.dataset.theme = savedTheme;
+    updateThemeControl();
+
+    function updateThemeControl() {
+      const isNight = document.body.dataset.theme === "night";
+      themeToggle.textContent = isNight ? "☀" : "☾";
+      themeToggle.setAttribute("aria-label", isNight ? "Switch to day theme" : "Switch to night theme");
+    }
+
+    themeToggle.addEventListener("click", () => {
+      document.body.dataset.theme = document.body.dataset.theme === "night" ? "day" : "night";
+      localStorage.setItem("soad-theme", document.body.dataset.theme);
+      updateThemeControl();
+    });
+
+    const navLinks = document.getElementById("nav-links");
+    const menuToggle = document.getElementById("menu-toggle");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+      }
+    });
+
+    const progressBar = document.querySelector(".reading-progress");
+    window.addEventListener("scroll", () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      progressBar.style.width = `${progress}%`;
+    }, { passive: true });
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = lightbox.querySelector(".lightbox-image");
+    document.querySelectorAll(".photo-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const image = button.querySelector("img");
+        const credit = button.parentElement.querySelector("figcaption").innerHTML;
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        document.getElementById("lightbox-credit").innerHTML = credit;
+        lightbox.showModal();
+      });
+    });
+
+    lightbox.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+
+    const quizQuestions = [
+      { question: "In which city did System of a Down form?", answers: ["Los Angeles", "New York", "London"], correct: 0 },
+      { question: "Which album became their major global breakthrough in 2001?", answers: ["Toxicity", "Hypnotize", "Steal This Album!"], correct: 0 },
+      { question: "Which pair of albums arrived in 2005?", answers: ["Toxicity & Steal This Album!", "Mezmerize & Hypnotize", "System of a Down & Toxicity"], correct: 1 }
+    ];
+
+    const questionText = document.getElementById("quiz-question");
+    const answerList = document.getElementById("quiz-answers");
+    const feedback = document.getElementById("quiz-feedback");
+    const nextButton = document.getElementById("quiz-next");
+    const stepLabel = document.getElementById("quiz-step");
+    const scoreLabel = document.getElementById("quiz-score");
+    let questionIndex = 0;
+    let score = 0;
+    let quizComplete = false;
+
+    function showQuestion() {
+      const current = quizQuestions[questionIndex];
+      quizComplete = false;
+      stepLabel.textContent = `Question ${questionIndex + 1} of ${quizQuestions.length}`;
+      questionText.textContent = current.question;
+      feedback.textContent = "";
+      nextButton.hidden = true;
+      answerList.innerHTML = "";
+
+      current.answers.forEach((answer, answerIndex) => {
+        const option = document.createElement("button");
+        option.className = "quiz-answer";
+        option.type = "button";
+        option.textContent = answer;
+        option.addEventListener("click", () => {
+          const isCorrect = answerIndex === current.correct;
+          if (isCorrect) score++;
+          scoreLabel.textContent = `Score: ${score}`;
+          feedback.textContent = isCorrect ? "That's right!" : `Not quite — the answer is ${current.answers[current.correct]}.`;
+          answerList.querySelectorAll("button").forEach((answerButton) => {
+            answerButton.disabled = true;
+          });
+          nextButton.hidden = false;
+          nextButton.textContent = questionIndex === quizQuestions.length - 1 ? "See result" : "Next question";
+        });
+        answerList.appendChild(option);
+      });
+    }
+
+    nextButton.addEventListener("click", () => {
+      if (quizComplete) {
+        questionIndex = 0;
+        score = 0;
+        scoreLabel.textContent = "Score: 0";
+        showQuestion();
+        return;
+      }
+
+      if (questionIndex < quizQuestions.length - 1) {
+        questionIndex++;
+        showQuestion();
+        return;
+      }
+
+      quizComplete = true;
+      stepLabel.textContent = "Quiz complete";
+      questionText.textContent = `You scored ${score} out of ${quizQuestions.length}.`;
+      answerList.innerHTML = "";
+      feedback.textContent = score === quizQuestions.length ? "Full marks — a true system specialist." : "Thanks for playing. Give the story another look and try again.";
+      nextButton.textContent = "Play again";
+    });
+
+    showQuestion();
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+    } else {
+      document.querySelectorAll(".reveal").forEach((element) => element.classList.add("visible"));
+    }
+  </script>
+</body>
+</html>
